@@ -1,0 +1,14 @@
+# Static x86_64-unknown-linux-musl build of breakglassd, from a pinned toolchain image
+# and the exact dependency versions in Cargo.lock.
+# Usage:
+#   docker build -f Dockerfile.build --output type=local,dest=./dist .
+
+FROM --platform=linux/amd64 rust:1.101.0-alpine@sha256:8d4d01b8a90fa378730b35ca7a07c6dae02c95a3b4ca5e4905807206f26ae997 AS builder
+RUN apk add --no-cache musl-dev
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+RUN cargo build --locked --release --target x86_64-unknown-linux-musl -p breakglassd
+
+FROM scratch AS export
+COPY --from=builder /src/target/x86_64-unknown-linux-musl/release/breakglassd /breakglassd-linux-x86_64-musl

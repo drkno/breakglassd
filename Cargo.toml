@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/breakglass-proto",
+    "crates/breakglassd",
+    "crates/breakglass",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+# For trim-paths; also the version used in Dockerfile.build.
+rust-version = "1.101"
+license = "MIT"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+# Keep local paths (and so the builder's username) out of released binaries.
+trim-paths = "all"

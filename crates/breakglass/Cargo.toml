@@ -1,0 +1,18 @@
+[package]
+name = "breakglass"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc", "zeroize"] }
+breakglass-proto = { path = "../breakglass-proto" }
+ed25519-dalek = { version = "3.0", default-features = false, features = ["fast", "zeroize"] }
+fips204 = { version = "0.5", default-features = false, features = ["ml-dsa-65"] }
+getrandom = "0.2"
+p384 = { version = "0.14", default-features = false, features = ["ecdsa", "sha384", "pkcs8"] }
+rpassword = "7.3"
+scrypt = { version = "0.12", default-features = false }
+ssh-key = { version = "0.7", default-features = false, features = ["ed25519", "p384", "encryption", "alloc", "std"] }
+zeroize = "1.8"

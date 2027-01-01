@@ -1,0 +1,35 @@
+[Unit]
+Description=In-memory break-glass recovery daemon (breakglassd)
+After=network-online.target
+Wants=network-online.target
+# Never give up restarting, e.g. while the bind address is not up yet
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/breakglassd --config /etc/breakglassd/breakglassd.conf
+Restart=always
+RestartSec=2
+
+# Pin all daemon pages in RAM and shield from OOM killer
+LimitMEMLOCK=infinity
+OOMScoreAdjust=-1000
+
+# Least-privilege capability set:
+#   CAP_IPC_LOCK  -> mlockall(MCL_CURRENT | MCL_FUTURE)
+#   CAP_SYS_BOOT  -> reboot(2) syscall fallback
+#   CAP_SYS_ADMIN -> writing /proc/sys/kernel/sysrq and /proc/sysrq-trigger
+#   CAP_SYSLOG    -> syslog(2) kernel dmesg ring buffer read
+CapabilityBoundingSet=CAP_IPC_LOCK CAP_SYS_BOOT CAP_SYS_ADMIN CAP_SYSLOG
+AmbientCapabilities=CAP_IPC_LOCK CAP_SYS_BOOT CAP_SYS_ADMIN CAP_SYSLOG
+NoNewPrivileges=yes
+
+# Filesystem hardening (config is read once at startup; /proc and /sys are kernel-backed)
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

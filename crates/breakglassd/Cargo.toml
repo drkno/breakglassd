@@ -1,0 +1,18 @@
+[package]
+name = "breakglassd"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+breakglass-proto = { path = "../breakglass-proto" }
+getrandom = "0.2"
+libc = "0.2"
+subtle = { version = "2.6", default-features = false }
+zeroize = "1.8"
+
+[dev-dependencies]
+ed25519-dalek = { version = "3.0", default-features = false, features = ["fast", "zeroize"] }
+fips204 = { version = "0.5", default-features = false, features = ["ml-dsa-65"] }
+p384 = { version = "0.14", default-features = false, features = ["ecdsa", "sha384"] }
